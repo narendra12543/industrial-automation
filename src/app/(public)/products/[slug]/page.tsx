@@ -18,6 +18,7 @@ import ProductFAQSchema from "@/components/seo/ProductFAQSchema";
 import AboutProductSection from "@/components/products/AboutProductSection";
 import ProductBenefits from "@/components/products/ProductBenefits";
 import ProductFAQ from "@/components/products/ProductFAQ";
+import ProductSelectionGuide from "@/components/products/ProductSelectionGuide";
 import { PRODUCT_SEO } from "@/lib/product-seo";
 
 interface ProductDetailsPageProps {
@@ -61,7 +62,9 @@ export async function generateMetadata({
     product.images[0]?.imageUrl;
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
     keywords: seo?.keywords,
     alternates: {
@@ -153,7 +156,7 @@ export default async function ProductDetailsPage({
         <div className="grid gap-10 lg:grid-cols-[1fr_560px]">
           {/* Left */}
 
-          <div>
+          <div className="min-w-0">
             <ProductGallery
               images={product.images}
               productName={product.name}
@@ -218,20 +221,25 @@ export default async function ProductDetailsPage({
               productName={product.name}
             />
 
+            <ProductSelectionGuide
+              slug={product.slug}
+              productName={product.name}
+            />
+
             
           </div>
 
           {/* Right Sidebar */}
 
           {/* Enquiry */}
-          <section id="enquiry" className="">
+          <section id="enquiry" className="min-w-0">
             <div
               className="
                 relative
                 overflow-hidden
                 rounded-[32px]
                 bg-[#183356]
-                p-8
+                p-4 sm:p-8
                 shadow-2xl
               "
             >

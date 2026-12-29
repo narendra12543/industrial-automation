@@ -18,9 +18,9 @@ export default function Footer() {
       <div className="h-px w-full bg-gradient-to-r from-transparent via-orange-500/60 to-transparent" />
 
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8 lg:py-5">
-        <div className="grid grid-cols-2 gap-6 gap-y-8 lg:grid-cols-4 lg:gap-8 lg:gap-y-10">
+        <div className="grid grid-cols-2 gap-4 gap-y-8 sm:gap-6 lg:grid-cols-4 lg:gap-8 lg:gap-y-10">
           {/* Company */}
-          <div>
+          <div className="min-w-0">
             {/* Company */}
             <div>
               <Link
@@ -40,9 +40,9 @@ export default function Footer() {
 
                 {/* Company Name */}
                 <div className="flex flex-col justify-center">
-                  <h1 className="text-base font-extrabold tracking-tight text-white leading-none sm:text-lg">
+                  <span className="text-base font-extrabold tracking-tight text-white leading-none sm:text-lg">
                     Aven
-                  </h1>
+                  </span>
 
                   <span
                     className="mt-1 font-medium uppercase text-slate-400"
@@ -68,11 +68,11 @@ export default function Footer() {
           </div>
 
           {/* Solutions */}
-          <div>
-            <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide sm:mb-4 sm:text-sm">
+          <div className="min-w-0">
+            <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide sm:mb-4 sm:text-sm">
               <span className="h-3.5 w-1 rounded-full bg-orange-500" />
               Solutions
-            </h3>
+            </h2>
 
             <div className="space-y-1.5 text-xs text-slate-400 sm:space-y-2.5 sm:text-sm">
               {solutions.map((item) => (
@@ -84,11 +84,11 @@ export default function Footer() {
           </div>
 
           {/* Address */}
-          <div>
-            <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide sm:mb-4 sm:text-sm">
+          <div className="min-w-0">
+            <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide sm:mb-4 sm:text-sm">
               <span className="h-3.5 w-1 rounded-full bg-orange-500" />
               Address
-            </h3>
+            </h2>
 
             <div className="space-y-3 text-xs text-slate-400 sm:space-y-4 sm:text-sm">
               <div className="flex items-start gap-2.5 sm:gap-3">
@@ -158,11 +158,11 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide sm:mb-4 sm:text-sm">
+          <div className="min-w-0">
+            <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide sm:mb-4 sm:text-sm">
               <span className="h-3.5 w-1 rounded-full bg-orange-500" />
               Contact
-            </h3>
+            </h2>
 
             <div className="space-y-2 text-xs text-slate-400 sm:space-y-3 sm:text-sm">
               <a
@@ -175,14 +175,14 @@ export default function Footer() {
 
               <a
                 href="mailto:info@avenautomation.in"
-                className="flex items-center gap-2.5 transition hover:text-white sm:gap-3"
+                className="flex items-center gap-2.5 break-all transition hover:text-white sm:gap-3"
               >
                 <Mail size={14} className="shrink-0 text-orange-400 sm:size-[15px]" />
                 info@avenautomation.in
               </a>
               <a
                 href="mailto:sales@avenautomation.in"
-                className="flex items-center gap-2.5 transition hover:text-white sm:gap-3"
+                className="flex items-center gap-2.5 break-all transition hover:text-white sm:gap-3"
               >
                 <Mail size={14} className="shrink-0 text-orange-400 sm:size-[15px]" />
                 sales@avenautomation.in
@@ -194,7 +194,7 @@ export default function Footer() {
                 href="https://wa.me/918766918892"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-2 inline-flex items-center rounded-lg bg-orange-500 px-3.5 py-1.5 text-xs font-medium text-white transition duration-300 hover:bg-orange-600 sm:mt-3 sm:px-4 sm:py-2 sm:text-sm"
+                className="group mt-2 inline-flex items-center rounded-lg bg-orange-700 px-3.5 py-1.5 text-xs font-medium text-white transition duration-300 hover:bg-orange-800 sm:mt-3 sm:px-4 sm:py-2 sm:text-sm"
               >
                 Chat on WhatsApp
                 <ArrowRight
@@ -207,7 +207,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-4 flex flex-col items-center gap-1 border-t border-white/10 pt-4 text-center text-[11px] text-slate-400 sm:mt-10 sm:gap-1.5 sm:pt-4 sm:text-xs sm:flex-row sm:justify-between sm:text-left lg:mt-4">
+        {/* <div className="mt-4 flex flex-col items-center gap-1 border-t border-white/10 pt-4 text-center text-[11px] text-slate-400 sm:mt-10 sm:gap-1.5 sm:pt-4 sm:text-xs sm:flex-row sm:justify-between sm:text-left lg:mt-4">
           <div>© 2026 Aven Industrial Automation All rights reserved.</div>
           <div>
             Designed and developed by{" "}
@@ -220,7 +220,7 @@ export default function Footer() {
               Byteflux Technologies
             </a>
           </div>
-        </div>
+        </div> */}
       </div>
     </footer>
   );

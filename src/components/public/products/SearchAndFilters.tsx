@@ -22,6 +22,7 @@ export default function SearchAndFilters({
 
         <input
           type="text"
+          aria-label="Search products"
           placeholder="Search products..."
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
@@ -86,6 +87,7 @@ export default function SearchAndFilters({
 
         <div className="mt-6 md:hidden lg:hidden">
           <select
+            aria-label="Filter products by category"
             value={selectedCategory}
             onChange={(e) => onCategoryChange(e.target.value)}
             className="

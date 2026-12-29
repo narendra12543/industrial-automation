@@ -1,12 +1,14 @@
 import { Metadata } from "next";
 
 import { prisma } from "@/lib/prisma";
+import { withReadRetry } from "@/lib/prisma-retry";
 
 import ProductsHero from "@/components/public/products/ProductsHero";
 import ProductsCatalog from "@/components/public/products/ProductsCatalog";
 import ProductsCTA from "@/components/public/products/ProductsCTA";
+import { resolveProductSearch } from "@/lib/seo/search-matcher";
 
-export const metadata: Metadata = {
+const baseProductsMetadata: Metadata = {
   title: "Aven Industrial Automation Products",
 
   description:
@@ -258,47 +260,88 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ProductsPage() {
-  const products =
-    await prisma.product.findMany({
-      where: {
-        isActive: true,
+export async function generateMetadata({
+  searchParams,
+}: ProductsPageProps): Promise<Metadata> {
+  const resolvedParams = (await searchParams) ?? {};
+  const rawQ = resolvedParams.q ?? resolvedParams.search ?? "";
+  const queryText = (Array.isArray(rawQ) ? rawQ[0] ?? "" : rawQ).trim();
+
+  if (queryText) {
+    return {
+      ...baseProductsMetadata,
+      robots: {
+        index: false,
+        follow: true,
       },
+    };
+  }
 
-      include: {
-        category: true,
-        images: true,
-      },
+  return baseProductsMetadata;
+}
 
-      orderBy: {
-        createdAt: "desc",
-      },
-    });
+interface ProductsPageProps {
+  searchParams?: Promise<{
+    q?: string | string[];
+    search?: string | string[];
+    page?: string | string[];
+    category?: string | string[];
+  }>;
+}
 
-  const categories =
-  await prisma.category.findMany({
-    orderBy: {
-      name: "asc",
-    },
+export default async function ProductsPage({
+  searchParams,
+}: ProductsPageProps) {
+  const resolvedParams = (await searchParams) ?? {};
+  const rawQ = resolvedParams.q ?? resolvedParams.search ?? "";
+  const initialSearchQuery = Array.isArray(rawQ) ? rawQ[0] ?? "" : rawQ;
+  const initialSearchResult = initialSearchQuery.trim()
+    ? resolveProductSearch(initialSearchQuery)
+    : null;
 
-    include: {
-      products: {
+  const [products, allCategories] = await Promise.all([
+    withReadRetry(() =>
+      prisma.product.findMany({
         where: {
           isActive: true,
         },
-
+        include: {
+          category: true,
+          images: true,
+        },
+        orderBy: {
+          createdAt: "desc",
+        },
+      })
+    ),
+    withReadRetry(() =>
+      prisma.category.findMany({
+        where: {
+          isActive: true,
+        },
         orderBy: {
           name: "asc",
         },
-
-        select: {
-          id: true,
-          name: true,
-          slug: true,
+        include: {
+          products: {
+            where: {
+              isActive: true,
+            },
+            orderBy: {
+              name: "asc",
+            },
+            select: {
+              id: true,
+              name: true,
+              slug: true,
+            },
+          },
         },
-      },
-    },
-  });
+      })
+    ),
+  ]);
+
+  const categories = allCategories.filter((c) => c.products.length > 0);
 
   const featuredProducts =
     products.filter(
@@ -323,6 +366,8 @@ export default async function ProductsPage() {
       <ProductsCatalog
         products={products}
         categories={categories}
+        initialSearchQuery={initialSearchQuery}
+        initialSearchResult={initialSearchResult}
       />
 
       <ProductsCTA />

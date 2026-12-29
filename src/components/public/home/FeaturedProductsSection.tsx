@@ -3,28 +3,34 @@ import { ArrowRight, Star } from "lucide-react";
 
 import FeaturedProductsCarousel from "./FeaturedProductsCarousel";
 import { prisma } from "@/lib/prisma";
+import { withReadRetry } from "@/lib/prisma-retry";
 
 export default async function FeaturedProductsSection() {
-  const products = await prisma.product.findMany({
-    where: {
-      featured: true,
-      isActive: true,
-    },
+  const products = await withReadRetry(() =>
+    prisma.product.findMany({
+      where: {
+        featured: true,
+        isActive: true,
+      },
 
-    include: {
-      category: true,
-      images: {
-        orderBy: {
-          sortOrder: "asc",
+      include: {
+        category: true,
+        images: {
+          orderBy: {
+            sortOrder: "asc",
+          },
         },
       },
-    },
 
-    orderBy: {
-      createdAt: "desc",
-    },
+      orderBy: {
+        createdAt: "desc",
+      },
 
-    take: 12,
+      take: 12,
+    })
+  ).catch((err) => {
+    console.error("[FeaturedProductsSection] Transient DB fetch failed:", err?.message ?? err);
+    return [];
   });
 
   if (!products.length) {

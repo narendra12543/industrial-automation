@@ -1,6 +1,7 @@
 import ContactForm from "@/components/public/contact/ContactForm";
 import GoogleMapSection from "@/components/public/contact/GoogleMapSection";
 import { prisma } from "@/lib/prisma";
+import { withReadRetry } from "@/lib/prisma-retry";
 import type { Metadata } from "next";
 
 
@@ -103,23 +104,8 @@ robots: {
 },
 };
 export default async function ContactPage() {
-  
-  const categories =
-    await prisma.category.findMany({
-      where: {
-        isActive: true,
-      },
-      orderBy: {
-        name: "asc",
-      },
-      select: {
-        id: true,
-        name: true,
-      },
-    });
-
-  const products =
-    await prisma.product.findMany({
+  const products = await withReadRetry(() =>
+    prisma.product.findMany({
       where: {
         isActive: true,
       },
@@ -131,7 +117,14 @@ export default async function ContactPage() {
         name: true,
         categoryId: true,
       },
-    });
+    })
+  ).catch((err) => {
+    console.error(
+      "[ContactPage] Transient product dropdown fetch failed:",
+      err?.message ?? err
+    );
+    return [];
+  });
   return (
     <>
       {/* Contact Section */}

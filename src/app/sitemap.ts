@@ -1,5 +1,8 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { withReadRetry } from "@/lib/prisma-retry";
+
+export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://avenautomation.in";
 
@@ -37,15 +40,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const products = await prisma.product.findMany({
-    where: {
-      isActive: true,
-    },
-    select: {
-      slug: true,
-      updatedAt: true,
-    },
-  });
+  const [products, projects] = await Promise.all([
+    withReadRetry(() =>
+      prisma.product.findMany({
+        where: {
+          isActive: true,
+        },
+        select: {
+          slug: true,
+          updatedAt: true,
+        },
+      })
+    ),
+    withReadRetry(() =>
+      prisma.project.findMany({
+        where: {
+          isActive: true,
+        },
+        select: {
+          slug: true,
+          updatedAt: true,
+        },
+      })
+    ),
+  ]);
 
   const productPages = products.map((product) => ({
     url: `${BASE_URL}/products/${product.slug}`,
@@ -53,16 +71,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
-
-  const projects = await prisma.project.findMany({
-    where: {
-      isActive: true,
-    },
-    select: {
-      slug: true,
-      updatedAt: true,
-    },
-  });
 
   const projectPages = projects.map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}`,

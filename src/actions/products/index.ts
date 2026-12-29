@@ -1,8 +1,10 @@
 "use server";
 
+import { cache } from "react";
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { withReadRetry } from "@/lib/prisma-retry";
 import {
   createProductSchema,
   updateProductSchema,
@@ -493,8 +495,8 @@ export async function getProductImages(
 }
 
 export async function getPublicProducts() {
-  try {
-    return await prisma.product.findMany({
+  return withReadRetry(() =>
+    prisma.product.findMany({
       where: {
         isActive: true,
       },
@@ -509,17 +511,15 @@ export async function getPublicProducts() {
       orderBy: {
         createdAt: "desc",
       },
-    });
-  } catch {
-    return [];
-  }
+    })
+  );
 }
 
-export async function getProductBySlug(
+export const getProductBySlug = cache(async function getProductBySlug(
   slug: string
 ) {
-  try {
-    return await prisma.product.findUnique({
+  return withReadRetry(() =>
+    prisma.product.findUnique({
       where: {
         slug,
       },
@@ -531,11 +531,9 @@ export async function getProductBySlug(
           },
         },
       },
-    });
-  } catch {
-    return null;
-  }
-}
+    })
+  );
+});
 
 export async function getRelatedProducts(
   categoryId: string,

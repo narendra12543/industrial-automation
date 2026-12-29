@@ -132,7 +132,7 @@ if (REQUIRE_LOGIN_FOR_ENQUIRY && !isAuthenticated) {
   };
 
   return (
-    <div className=" rounded-2xl border border-slate-200 bg-slate-100 p-8 shadow-lg">
+    <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 sm:p-8 shadow-lg">
       
 
       {error && (
@@ -153,11 +153,12 @@ if (REQUIRE_LOGIN_FOR_ENQUIRY && !isAuthenticated) {
       >
         <div className="grid gap-5 md:grid-cols-2">
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#0F2747]">
+            <label htmlFor="enquiry-name" className="mb-2 block text-sm font-medium text-[#0F2747]">
               Name *
             </label>
 
             <input
+              id="enquiry-name"
               type="text"
               value={name}
               onChange={(e) =>
@@ -168,11 +169,12 @@ if (REQUIRE_LOGIN_FOR_ENQUIRY && !isAuthenticated) {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#0F2747]">
+            <label htmlFor="enquiry-email" className="mb-2 block text-sm font-medium text-[#0F2747]">
               Email *
             </label>
 
             <input
+              id="enquiry-email"
               type="email"
               value={email}
               onChange={(e) =>
@@ -183,11 +185,12 @@ if (REQUIRE_LOGIN_FOR_ENQUIRY && !isAuthenticated) {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#0F2747]">
+            <label htmlFor="enquiry-mobile" className="mb-2 block text-sm font-medium text-[#0F2747]">
               Mobile *
             </label>
 
             <input
+              id="enquiry-mobile"
               type="tel"
               inputMode="numeric"
               pattern="[0-9]{10}"
@@ -201,11 +204,12 @@ if (REQUIRE_LOGIN_FOR_ENQUIRY && !isAuthenticated) {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#0F2747]">
+            <label htmlFor="enquiry-quantity" className="mb-2 block text-sm font-medium text-[#0F2747]">
               Quantity *
             </label>
 
             <input
+              id="enquiry-quantity"
               type="number"
               min={1}
               value={quantity}
@@ -220,11 +224,12 @@ if (REQUIRE_LOGIN_FOR_ENQUIRY && !isAuthenticated) {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-[#0F2747]">
+          <label htmlFor="enquiry-city" className="mb-2 block text-sm font-medium text-[#0F2747]">
             Address / City *
           </label>
 
           <input
+            id="enquiry-city"
             type="text"
             value={city}
             required
@@ -236,11 +241,12 @@ if (REQUIRE_LOGIN_FOR_ENQUIRY && !isAuthenticated) {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-[#0F2747]">
+          <label htmlFor="enquiry-message" className="mb-2 block text-sm font-medium text-[#0F2747]">
             Message
           </label>
 
           <textarea
+            id="enquiry-message"
             rows={5}
             value={message}
             onChange={(e) =>

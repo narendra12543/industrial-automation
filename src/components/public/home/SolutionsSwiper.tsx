@@ -87,7 +87,7 @@ export default function SolutionsSwiper() {
             onAutoplayTimeLeft={(_s, _time, p) => setProgress(1 - p)}
             className="overflow-hidden rounded-[28px] shadow-[0_30px_60px_-15px_rgba(15,39,71,0.35)] ring-1 ring-black/5"
           >
-            {slides.map((slide) => (
+            {slides.map((slide, idx) => (
               <SwiperSlide key={slide.title}>
                 <div className="relative overflow-hidden">
                   {/* Background image + overlays — absolutely filled behind the flex content below */}
@@ -96,7 +96,8 @@ export default function SolutionsSwiper() {
                       src={slide.image}
                       alt={slide.title}
                       fill
-                      priority
+                      sizes="100vw"
+                      priority={idx === 0}
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-[#0A1B33]/92 via-[#0F2747]/55 to-transparent" />

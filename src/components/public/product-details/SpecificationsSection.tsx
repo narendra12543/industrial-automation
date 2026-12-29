@@ -46,10 +46,10 @@ export default function SpecificationsSection({
                 {/* Left Column: Tightly sized to content, no extra wasted gap */}
                 <td
                   className="
-                    w-px
-                    whitespace-nowrap
-                    pl-5
-                    pr-8
+                    sm:w-px
+                    sm:whitespace-nowrap
+                    pl-4 sm:pl-5
+                    pr-4 sm:pr-8
                     py-2.5
                     align-top
                     font-medium

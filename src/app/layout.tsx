@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 
 import "./globals.css";
 import { prisma } from "@/lib/prisma";
+import { withReadRetry } from "@/lib/prisma-retry";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { auth } from "@/lib/auth";
@@ -244,27 +245,34 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const session = await auth();
-  const categories = await prisma.category.findMany({
-    orderBy: {
-      name: "asc",
-    },
-    include: {
-      products: {
-        where: {
-          isActive: true,
-        },
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-        },
+  const [session, categories] = await Promise.all([
+    auth(),
+    withReadRetry(() =>
+      prisma.category.findMany({
         orderBy: {
           name: "asc",
         },
-      },
-    },
-  });
+        include: {
+          products: {
+            where: {
+              isActive: true,
+            },
+            select: {
+              id: true,
+              name: true,
+              slug: true,
+            },
+            orderBy: {
+              name: "asc",
+            },
+          },
+        },
+      })
+    ).catch((err) => {
+      console.error("[RootLayout] Transient navigation category fetch failed:", err?.message ?? err);
+      return [];
+    }),
+  ]);
 
   const isAuthenticated =
     !!session?.user;

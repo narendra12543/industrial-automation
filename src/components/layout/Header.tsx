@@ -108,9 +108,9 @@ export default function Header({
 
              
               <div className="flex flex-col justify-center">
-                <h1 className="text-xl font-extrabold tracking-tight text-[#0F2747] leading-none sm:text-[28px]">
+                <span className="text-xl font-extrabold tracking-tight text-[#0F2747] leading-none sm:text-[28px]">
                   Aven
-                </h1>
+                </span>
 
                 <span
                   className="mt-1 font-medium uppercase text-slate-500 sm:text-[11px] sm:tracking-[0.22em]"
@@ -144,9 +144,9 @@ export default function Header({
 
               
               <div className="flex flex-col justify-center">
-                <h1 className="text-xl font-extrabold tracking-tight text-[#0F2747] leading-none sm:text-[28px]">
+                <span className="text-xl font-extrabold tracking-tight text-[#0F2747] leading-none sm:text-[28px]">
                   Aven
-                </h1>
+                </span>
 
                 <span
                   className="mt-1 whitespace-nowrap font-medium uppercase text-slate-500 sm:text-[11px] sm:tracking-[0.2em]"
@@ -380,6 +380,8 @@ export default function Header({
               {/* Mobile Menu */}
 
               <button
+                type="button"
+                aria-label="Open navigation menu"
                 onClick={() => setMobileOpen(true)}
                 className="
                   flex
