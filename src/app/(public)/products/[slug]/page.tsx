@@ -247,9 +247,9 @@ export default async function ProductDetailsPage({
                 className="
                   absolute
                   inset-0
-                  opacity-[0.05]
+                  opacity-5
                  
-                  bg-[size:45px_45px]
+                  bg-size-[45px_45px]
                 "
               />
 

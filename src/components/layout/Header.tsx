@@ -65,7 +65,7 @@ export default function Header({
             bottom-0
             z-40
             bg-slate-900/15
-            backdrop-blur-[4px]
+            backdrop-blur-xs
             transition-all
             duration-300
           "
@@ -79,7 +79,7 @@ export default function Header({
           z-50
           border-b
           border-[#D9E2EE]
-          bg-gradient-to-r
+          bg-linear-to-r
           from-[#FFF8F1]
           via-white
           to-[#EEF6FF]
@@ -102,7 +102,7 @@ export default function Header({
                   width={58}
                   height={58}
                   priority
-                  className="h-[42px] w-[42px] object-contain sm:h-[58px] sm:w-[58px]"
+                  className="h-10.5 w-10.5 object-contain sm:h-14.5 sm:w-14.5"
                 />
               </div>
 
@@ -138,7 +138,7 @@ export default function Header({
                   width={58}
                   height={58}
                   priority
-                  className="h-[42px] w-[42px] object-contain sm:h-[58px] sm:w-[58px]"
+                  className="h-10.5 w-10.5 object-contain sm:h-14.5 sm:w-14.5"
                 />
               </div>
 
