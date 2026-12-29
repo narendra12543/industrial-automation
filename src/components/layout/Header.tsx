@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Search } from "lucide-react";
+
 import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { LayoutGrid } from "lucide-react";
 import { useEffect } from "react";
-import { FileText } from "lucide-react";
+
 import Image from "next/image";
 import TopInfoBar from "./TopInfoBar";
 import ProductSearchModal from "@/components/search/ProductSearchModal";

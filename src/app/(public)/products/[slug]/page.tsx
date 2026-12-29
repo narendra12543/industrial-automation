@@ -11,7 +11,7 @@ import ApplicationsSection from "@/components/public/product-details/Application
 import ProductEnquiryForm from "@/components/enquiries/ProductEnquiryForm";
 import ProductDescription from "@/components/products/ProductDescription";
 import type { Metadata } from "next";
-import Script from "next/script";
+
 import ProductSchema from "@/components/seo/ProductSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import ProductFAQSchema from "@/components/seo/ProductFAQSchema";
@@ -123,7 +123,6 @@ export default async function ProductDetailsPage({
   //     product.id
   //   );
 
-  const primaryImage = product.images.find((image) => image.isPrimary) ?? product.images[0];
 
  
   return (
